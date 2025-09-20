@@ -103,9 +103,10 @@ class Renderer: NSObject {
       blue: 0.9,
       alpha: 1.0)
     metalView.delegate = self
-      let translation = float4x4(translation: [-0.5, -0.4, 0])
-      let rotation = float4x4(rotation: [0,0,Float(45).degreesToRadians])
-      uniforms.modelMatrix = translation * rotation
+//      let translation = float4x4(translation: [-0.5, -0.4, 0])
+//      let rotation = float4x4(rotation: [0,0,Float(45).degreesToRadians])
+//      uniforms.modelMatrix = translation * rotation
+      
       uniforms.viewMatrix = float4x4(translation: [0.8, 0,0])
       mtkView(metalView, drawableSizeWillChange: metalView.bounds.size)
   }
@@ -141,9 +142,12 @@ extension Renderer: MTKViewDelegate {
       
       timer += 0.005
       uniforms.viewMatrix = float4x4(translation: [0,0,-3]).inverse
-      let translationMatrix = float4x4(translation: [0,-0.6,0])
-      let rotationMatrix = float4x4(rotationY: sin(timer))
-      uniforms.modelMatrix = translationMatrix * rotationMatrix
+//      let translationMatrix = float4x4(translation: [0,-0.6,0])
+//      let rotationMatrix = float4x4(rotationY: sin(timer))
+//      uniforms.modelMatrix = translationMatrix * rotationMatrix
+      model.position.y = -0.6
+      model.rotaton.y = sin(timer)
+      uniforms.modelMatrix = model.transform.modelMatrix
       
       renderEncoder.setVertexBytes(
         &uniforms,
